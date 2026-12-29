@@ -83,3 +83,23 @@
 2026-12-29 15:21:58 fetching details for 1 PMIDs from PubMed
 2026-12-29 15:21:59 merged 0 new papers from extra_pmids
 2026-12-29 15:21:59 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:43:43  ----
+2026-12-29 15:44:00 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:44:01 parsed 177 records from MEDLINE export
+2026-12-29 15:44:01 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:44:01 fetch_pmids error: Failure when receiving data from the peer [eutils.ncbi.nlm.nih.gov]:
+Proxy CONNECT aborted
+2026-12-29 15:44:01 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:44:22  ----
+2026-12-29 15:44:39 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:44:41 parsed 177 records from MEDLINE export
+2026-12-29 15:44:41 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:44:41 fetch_pmids error: Failure when receiving data from the peer [eutils.ncbi.nlm.nih.gov]:
+Proxy CONNECT aborted
+2026-12-29 15:44:41 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:45:45  ----
+2026-12-29 15:45:45 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:45:46 parsed 177 records from MEDLINE export
+2026-12-29 15:45:46 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:45:47 merged 0 new papers from extra_pmids
+2026-12-29 15:45:47 FINAL: 177 publications, source = My NCBI bibliography

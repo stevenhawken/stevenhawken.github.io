@@ -724,6 +724,10 @@ log_msg <- function(...) {
 cat("---- pub fetch chunk started ", format(Sys.time()), " ----\n",
     file = "_pubmed_fetch.log", append = TRUE)
 
+# Behind an authenticating proxy (e.g. Claude Code's sandbox), libcurl must be
+# told to send basic proxy auth, or every Scholar/PubMed request is refused.
+if (nzchar(Sys.getenv("https_proxy"))) httr::set_config(httr::config(proxyauth = 1))
+
 # ---- Google Scholar profile (for stats only: h-index, i10, total cites) ----
 profile <- NULL
 tryCatch({
@@ -1167,7 +1171,8 @@ log_msg("FINAL: ", nrow(pubmed_pubs), " publications, source = ", pubmed_source)
 #| message: false
 
 # Display profile statistics from Google Scholar if available
-if (!is.null(profile)) {
+# (scholar::get_profile returns NA, not NULL, when Scholar blocks the request)
+if (is.list(profile) && !is.null(profile$h_index)) {
   cat("**Profile Statistics (Google Scholar):**\n\n")
   cat("- **H-Index**: ", profile$h_index, "\n")
   cat("- **i10-Index**: ", profile$i10_index, "\n")

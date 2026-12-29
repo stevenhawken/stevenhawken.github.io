@@ -499,6 +499,10 @@ conference_session_organizing:
 
 invited_talks_seminars:
 
+  - year: "2026/11"
+    title: "Working alongside AI: What changes for researchers?"
+    event: "Invited Panelist, ICES Research Forum 2026"
+    location: "Toronto, Ontario, Canada"
   - year: "2026/03"
     title: "Observational Research"
     event: "Dept of Vascular Surgery, OMC Academic Half Day"

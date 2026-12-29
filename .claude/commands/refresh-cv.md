@@ -13,17 +13,28 @@ Ask the user what has changed since the last refresh. Possibilities:
   thesis examiner roles → edit the matching section of `cv_data.yml`.
   YAML is whitespace-sensitive: keep the existing 2-space indentation and
   quoting style; edit only the relevant block.
-- New publications → Steve adds them to his My NCBI bibliography and
-  re-exports the PMID list to `my_bibliography.nbib` (one PMID per line).
-  A single missing paper can instead go in `extra_pmids:` in `cv_data.yml`. A wrongly attributed paper (different S. Hawken) → add its
-  PMID to `exclude_pmids:`.
+- New publications → Steve adds them to My NCBI and exports the bibliography
+  (MEDLINE or PMID list). He can leave the export in ~/Downloads under any
+  name containing "bibliography" (e.g. `mybibliography.nbib`): `refresh.sh`
+  copies the newest one in as `my_bibliography.nbib`. Don't scrape My NCBI.
+- A single missing paper given by PubMed ID → add it to `extra_pmids:` in
+  `cv_data.yml` with a short comment (first author, journal, year; look it up
+  with the PubMed connector if available). Or use `/add-paper PMID`.
+  A wrongly attributed paper (different S. Hawken) → add its PMID to
+  `exclude_pmids:`.
 - Prose changes → edit `index.qmd`, `software_and_web_tools.qmd`, or
   `resources.qmd`.
 - "Nothing to add, just pull pubs" → skip straight to step 2.
 
 ## 2. Build
 
-Run `./refresh.sh`. It clears `_freeze/cv` (required — `freeze: auto` won't
+Before building, run `git status --short` and mention any uncommitted edits
+already in the folder: they are Steve's work, keep them and include them.
+If git fails with "mmap failed" or similar, the folder is in iCloud Drive and
+some files are offloaded: ask Steve to right-click the folder in Finder and
+choose "Keep Downloaded", then retry.
+
+Run `./refresh.sh`. It reports the publication count before -> after. It clears `_freeze/cv` (required — `freeze: auto` won't
 re-execute the CV otherwise), re-pulls publications from Google Scholar and
 PubMed, and renders to `docs/`.
 
@@ -44,9 +55,12 @@ Show the user:
 - Stage everything (`git add -A`) — the rendered `docs/` MUST be committed;
   GitHub Pages serves the committed `docs/` on `main`, there is no CI.
 - Commit with a descriptive message summarizing what changed.
-- Ask the user to confirm, then `git push origin main`.
+- Ask the user to confirm, then `git push origin main`. Never push without
+  an explicit yes in the conversation.
+- If the push has no working GitHub sign-in, tell Steve to open GitHub
+  Desktop and click "Push origin" (the commit is already made).
 - Remind them the live site updates in ~1–2 minutes at
   https://www.stevenhawken.ca.
 
-If `git push` prompts for credentials, stop and tell the user to set up
-`gh auth login` or an SSH key.
+If `git push` prompts for credentials, don't retry: use the GitHub Desktop
+route above.

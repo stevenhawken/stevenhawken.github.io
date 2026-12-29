@@ -19,7 +19,10 @@ Personal site + dynamic CV. **Live:** https://www.stevenhawken.ca
   bibliography exported as a plain list of PMIDs, one per line (a MEDLINE
   export also works). At render time `cv.qmd` fetches each PMID's details from
   PubMed (`rentrez`). Steve maintains the bibliography in My NCBI and
-  re-exports this file when it changes (Nov 2026: 174 papers).
+  re-exports it when it changes (Dec 2026: 177 papers). He can leave the
+  export in ~/Downloads under any name containing "bibliography";
+  `refresh.sh` copies the newest one in as `my_bibliography.nbib`.
+- Single papers by PMID: `/add-paper PMID` (adds to `extra_pmids:`).
 - Fallbacks if the file is missing or unreadable: a PubMed ORCID/affiliation
   search (misses ~15 papers), then `_pubmed_cache.rds`. Every step is logged
   to `_pubmed_fetch.log`.
@@ -60,8 +63,12 @@ Publication-only refresh: run `/refresh-cv` and say "nothing to add, just pull p
   `_pubmed_fetch.log`. It should end `FINAL: N publications, source = My NCBI
   bibliography`, with N matching the My NCBI count. A "falling back to PubMed
   search" line means `my_bibliography.nbib` is missing or unreadable.
-- **`git push` prompts for credentials** — auth isn't set up for non-interactive
-  use; fix with `gh auth login` or an SSH key before relying on the command.
+- **`git push` prompts for credentials** — this Mac has no git sign-in for
+  GitHub (no Homebrew/gh). Push from GitHub Desktop ("Push origin") instead.
+- **Quarto error "unable to open database file … Library/Caches/quarto"** —
+  Claude Code's sandbox can't write Quarto's cache; allow
+  `~/Library/Caches/quarto` in sandbox write settings, or run `./refresh.sh`
+  in Terminal.
 - **Live site didn't change** — confirm `docs/` was actually committed and pushed
   to `main` (Pages serves the committed `docs/`, not your local render).
 - **Editing `cv_data.yml`** — YAML is whitespace-sensitive; keep the existing
