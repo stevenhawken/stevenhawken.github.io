@@ -121,3 +121,9 @@ Proxy CONNECT aborted
 2026-12-29 15:47:31 fetching details for 1 PMIDs from PubMed
 2026-12-29 15:47:32 merged 0 new papers from extra_pmids
 2026-12-29 15:47:32 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:58:16  ----
+2026-12-29 15:58:16 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:58:18 parsed 177 records from MEDLINE export
+2026-12-29 15:58:18 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:58:18 merged 0 new papers from extra_pmids
+2026-12-29 15:58:18 FINAL: 177 publications, source = My NCBI bibliography
