@@ -13,8 +13,9 @@ Ask the user what has changed since the last refresh. Possibilities:
   thesis examiner roles → edit the matching section of `cv_data.yml`.
   YAML is whitespace-sensitive: keep the existing 2-space indentation and
   quoting style; edit only the relevant block.
-- A publication the auto-pull missed → add its PMID to `extra_pmids:` in
-  `cv_data.yml`. A wrongly attributed paper (different S. Hawken) → add its
+- New publications → Steve adds them to his My NCBI bibliography and
+  re-exports the PMID list to `my_bibliography.nbib` (one PMID per line).
+  A single missing paper can instead go in `extra_pmids:` in `cv_data.yml`. A wrongly attributed paper (different S. Hawken) → add its
   PMID to `exclude_pmids:`.
 - Prose changes → edit `index.qmd`, `software_and_web_tools.qmd`, or
   `resources.qmd`.
@@ -34,7 +35,8 @@ or twice before troubleshooting further.
 Show the user:
 - `git status --short` and a concise summary of the diff (source files AND
   what changed in `docs/` — e.g., how many new publications appeared).
-- Sanity checks: new publications present? citation counts updated? no
+- Sanity checks: new publications present? (the last `FINAL:` line in
+  `_pubmed_fetch.log` should match the My NCBI count) citation counts updated? no
   sections accidentally emptied?
 
 ## 4. Commit and publish

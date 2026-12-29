@@ -15,10 +15,20 @@ Personal site + dynamic CV. **Live:** https://www.stevenhawken.ca
 - Manual sections come from **`cv_data.yml`** (education, employment, grants,
   trainee_supervision, invited_talks_seminars, academic_honours, teaching,
   thesis_* examiner roles, editorial_review, preprints, etc.).
-- Publications/citations are pulled **live at render time** from Google Scholar
-  (`scholar`, ID `aTyysxgAAAAJ`) and PubMed (`rentrez`).
-- Manual publication control: `extra_pmids:` forces in a paper the auto-pull
-  misses; `exclude_pmids:` drops a wrong-attribution (a different S. Hawken).
+- **Publications list** comes from `my_bibliography.nbib`: Steve's My NCBI
+  bibliography exported as a plain list of PMIDs, one per line (a MEDLINE
+  export also works). At render time `cv.qmd` fetches each PMID's details from
+  PubMed (`rentrez`). Steve maintains the bibliography in My NCBI and
+  re-exports this file when it changes (Nov 2026: 174 papers).
+- Fallbacks if the file is missing or unreadable: a PubMed ORCID/affiliation
+  search (misses ~15 papers), then `_pubmed_cache.rds`. Every step is logged
+  to `_pubmed_fetch.log`.
+- Citation stats (h-index, i10, total cites) come live from Google Scholar
+  (`scholar`, ID `aTyysxgAAAAJ`).
+- Manual publication control: `extra_pmids:` forces in a paper missing from
+  the export; `exclude_pmids:` drops a wrong-attribution (a different S. Hawken).
+- Don't scrape the My NCBI web page: NCBI's robots.txt blocks automated access
+  and its paging is JavaScript-only, so only the first 50 papers load.
 
 ## ⚠️ The freeze gotcha
 `freeze: auto` only re-executes when the `.qmd` *source* changes — NOT when
@@ -46,6 +56,10 @@ Publication-only refresh: run `/refresh-cv` and say "nothing to add, just pull p
 ## Troubleshooting
 - **Scholar pull errors** — Google Scholar rate-limits scrapers; just rerun.
   PubMed (`rentrez`) is more reliable.
+- **Publication count looks wrong** — check the last lines of
+  `_pubmed_fetch.log`. It should end `FINAL: N publications, source = My NCBI
+  bibliography`, with N matching the My NCBI count. A "falling back to PubMed
+  search" line means `my_bibliography.nbib` is missing or unreadable.
 - **`git push` prompts for credentials** — auth isn't set up for non-interactive
   use; fix with `gh auth login` or an SSH key before relying on the command.
 - **Live site didn't change** — confirm `docs/` was actually committed and pushed

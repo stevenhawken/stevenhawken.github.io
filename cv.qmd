@@ -978,7 +978,7 @@ fetch_pmids <- function(pmids) {
   pmids <- pmids[nzchar(pmids)]
   if (length(pmids) == 0) return(NULL)
   tryCatch({
-    log_msg("fetching ", length(pmids), " explicit PMIDs from extra_pmids")
+    log_msg("fetching details for ", length(pmids), " PMIDs from PubMed")
     id_chunks <- split(pmids, ceiling(seq_along(pmids) / 100))
     xml_docs <- lapply(id_chunks, function(ids) {
       raw <- rentrez::entrez_fetch(db = "pubmed", id = ids,

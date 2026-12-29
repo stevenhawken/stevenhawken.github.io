@@ -62,3 +62,18 @@
 2026-11-20 16:47:17 fetching 1 explicit PMIDs from extra_pmids
 2026-11-20 16:47:18 merged 0 new papers from extra_pmids
 2026-11-20 16:47:18 FINAL: 174 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 14:28:07  ----
+2026-12-29 14:28:10 reading my_bibliography.nbib (saved 2026-11-20 11:01:29)
+2026-12-29 14:28:10 found 174 PMIDs in a plain list; fetching details from PubMed
+2026-12-29 14:28:10 fetching details for 174 PMIDs from PubMed
+2026-12-29 14:28:13 fetching details for 1 PMIDs from PubMed
+2026-12-29 14:28:13 merged 0 new papers from extra_pmids
+2026-12-29 14:28:15 FINAL: 174 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 14:45:19  ----
+2026-12-29 14:45:19 no bibliography export found at my_bibliography.nbib
+2026-12-29 14:45:19 falling back to PubMed search (rentrez)
+2026-12-29 14:45:20 rentrez search found 163 PMIDs (of 163 total)
+2026-12-29 14:45:22 rentrez parsed 163 articles
+2026-12-29 14:45:22 fetching details for 1 PMIDs from PubMed
+2026-12-29 14:45:23 merged 1 new papers from extra_pmids
+2026-12-29 14:45:23 FINAL: 164 publications, source = PubMed (rentrez)
