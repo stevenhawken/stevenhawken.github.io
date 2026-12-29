@@ -77,3 +77,9 @@
 2026-12-29 14:45:22 fetching details for 1 PMIDs from PubMed
 2026-12-29 14:45:23 merged 1 new papers from extra_pmids
 2026-12-29 14:45:23 FINAL: 164 publications, source = PubMed (rentrez)
+---- pub fetch chunk started  2026-12-29 15:21:56  ----
+2026-12-29 15:21:57 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:21:58 parsed 177 records from MEDLINE export
+2026-12-29 15:21:58 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:21:59 merged 0 new papers from extra_pmids
+2026-12-29 15:21:59 FINAL: 177 publications, source = My NCBI bibliography
