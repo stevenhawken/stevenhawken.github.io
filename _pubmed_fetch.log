@@ -103,3 +103,21 @@ Proxy CONNECT aborted
 2026-12-29 15:45:46 fetching details for 1 PMIDs from PubMed
 2026-12-29 15:45:47 merged 0 new papers from extra_pmids
 2026-12-29 15:45:47 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:46:46  ----
+2026-12-29 15:46:47 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:46:48 parsed 177 records from MEDLINE export
+2026-12-29 15:46:48 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:46:48 merged 0 new papers from extra_pmids
+2026-12-29 15:46:48 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:47:12  ----
+2026-12-29 15:47:12 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:47:14 parsed 177 records from MEDLINE export
+2026-12-29 15:47:14 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:47:14 merged 0 new papers from extra_pmids
+2026-12-29 15:47:14 FINAL: 177 publications, source = My NCBI bibliography
+---- pub fetch chunk started  2026-12-29 15:47:29  ----
+2026-12-29 15:47:30 reading my_bibliography.nbib (saved 2026-12-29 14:44:04)
+2026-12-29 15:47:31 parsed 177 records from MEDLINE export
+2026-12-29 15:47:31 fetching details for 1 PMIDs from PubMed
+2026-12-29 15:47:32 merged 0 new papers from extra_pmids
+2026-12-29 15:47:32 FINAL: 177 publications, source = My NCBI bibliography

@@ -244,7 +244,7 @@ education <- cv_data$education
 
 if (!is.null(education) && length(education) > 0) {
   for (edu in education) {
-    cat("**", edu$degree, "** | ", edu$institution, " (", edu$year, ")\n\n")
+    cat("**", edu$degree, "** | ", edu$institution, " (", edu$year, ")\n\n", sep = "")
   }
 }
 ```
@@ -262,7 +262,7 @@ employment <- cv_data$employment
 if (!is.null(employment) && length(employment) > 0) {
   for (emp in employment) {
     loc_part <- if (!is.null(emp$location) && emp$location != "") paste0(", ", emp$location) else ""
-    cat("**", emp$years, "** | ", emp$title, ", ", emp$institution, loc_part, "\n\n")
+    cat("**", emp$years, "** | ", emp$title, ", ", emp$institution, loc_part, "\n\n", sep = "")
   }
 }
 ```
@@ -279,7 +279,7 @@ honours <- cv_data$academic_honours
 
 if (!is.null(honours) && length(honours) > 0) {
   for (honour in honours) {
-    cat("**", honour$year, "** — ", honour$award, ", ", honour$program, "\n\n")
+    cat("**", honour$year, "** — ", honour$award, ", ", honour$program, "\n\n", sep = "")
   }
 }
 ```
@@ -388,10 +388,10 @@ teaching <- cv_data$teaching
 
 if (!is.null(teaching$graduate_courses) && length(teaching$graduate_courses) > 0) {
   for (course in teaching$graduate_courses) {
-    cat("**", course$year, "** | ", course$code, ": ", course$title, "\n\n")
-    cat(course$institution, "\n\n")
+    cat("**", course$year, "** | ", course$code, ": ", course$title, "\n\n", sep = "")
+    cat(course$institution, "\n\n", sep = "")
     if (!is.null(course$description)) {
-      cat(course$description, "\n\n")
+      cat(course$description, "\n\n", sep = "")
     }
   }
 } else {
@@ -409,8 +409,8 @@ if (!is.null(teaching$graduate_courses) && length(teaching$graduate_courses) > 0
 
 if (!is.null(teaching$guest_lectures) && length(teaching$guest_lectures) > 0) {
   for (lecture in teaching$guest_lectures) {
-    cat("**", lecture$year, "** | ", lecture$title, "\n\n")
-    cat(lecture$course, ", ", lecture$institution, "\n\n")
+    cat("**", lecture$year, "** | ", lecture$title, "\n\n", sep = "")
+    cat(lecture$course, ", ", lecture$institution, "\n\n", sep = "")
   }
 } else {
   cat("*No guest lectures listed*\n\n")
@@ -429,8 +429,8 @@ conf_sessions <- cv_data$conference_session_organizing
 
 if (!is.null(conf_sessions) && length(conf_sessions) > 0) {
   for (session in conf_sessions) {
-    cat("**", session$year, "** — ", session$title, "\n\n")
-    cat(session$role, ", ", session$conference, ", ", session$location, "\n\n")
+    cat("**", session$year, "** — ", session$title, "\n\n", sep = "")
+    cat(session$role, ", ", session$conference, ", ", session$location, "\n\n", sep = "")
   }
 } else {
   cat("*No conference sessions listed*\n\n")
@@ -452,10 +452,10 @@ trainee <- cv_data$trainee_supervision
 if (!is.null(trainee$in_progress) && length(trainee$in_progress) > 0) {
   cat(degree_summary(trainee$in_progress))
   for (student in trainee$in_progress) {
-    cat("**", student$name, "**\n\n")
-    cat(student$degree, " | ", student$institution, " (", student$years, ")\n\n")
-    cat("Thesis: ", student$thesis_topic, "\n\n")
-    cat("Role: ", student$role, "\n\n")
+    cat("**", student$name, "**\n\n", sep = "")
+    cat(student$degree, " | ", student$institution, " (", student$years, ")\n\n", sep = "")
+    cat("Thesis: ", student$thesis_topic, "\n\n", sep = "")
+    cat("Role: ", student$role, "\n\n", sep = "")
   }
 } else {
   cat("*No students currently supervised*\n\n")
@@ -473,15 +473,15 @@ if (!is.null(trainee$in_progress) && length(trainee$in_progress) > 0) {
 if (!is.null(trainee$completed) && length(trainee$completed) > 0) {
   cat(degree_summary(trainee$completed))
   for (student in trainee$completed) {
-    cat("**", student$name, "**\n\n")
-    cat(student$degree, " | ", student$institution, " (", student$years, ")\n\n")
-    cat("Thesis: ", student$thesis_topic, "\n\n")
-    cat("Role: ", student$role, "\n\n")
+    cat("**", student$name, "**\n\n", sep = "")
+    cat(student$degree, " | ", student$institution, " (", student$years, ")\n\n", sep = "")
+    cat("Thesis: ", student$thesis_topic, "\n\n", sep = "")
+    cat("Role: ", student$role, "\n\n", sep = "")
     if (!is.null(student$current_position)) {
-      cat("Current Position: ", student$current_position, "\n\n")
+      cat("Current Position: ", student$current_position, "\n\n", sep = "")
     }
     if (!is.null(student$award)) {
-      cat("Award: ", student$award, "\n\n")
+      cat("Award: ", student$award, "\n\n", sep = "")
     }
   }
 } else {
@@ -500,7 +500,7 @@ if (!is.null(trainee$completed) && length(trainee$completed) > 0) {
 # Combined total across in-progress and completed memberships (no degree
 # breakdown, by design).
 tac <- cv_data$thesis_advisory_committee_member
-cat(total_summary(tac$in_progress, tac$completed))
+cat(total_summary(tac$in_progress, tac$completed), sep = "")
 ```
 
 ### In Progress
@@ -515,7 +515,7 @@ tac <- cv_data$thesis_advisory_committee_member
 if (!is.null(tac$in_progress) &&
     length(tac$in_progress) > 0) {
   for (member in tac$in_progress) {
-    cat("- ", member$name, " (", member$degree, ")\n")
+    cat("- ", member$name, " (", member$degree, ")\n", sep = "")
   }
   cat("\n")
 } else {
@@ -535,7 +535,7 @@ tac <- cv_data$thesis_advisory_committee_member
 if (!is.null(tac$completed) &&
     length(tac$completed) > 0) {
   for (member in tac$completed) {
-    cat("- ", member$name, " (", member$degree, ", ", member$year, ")\n")
+    cat("- ", member$name, " (", member$degree, ", ", member$year, ")\n", sep = "")
   }
   cat("\n")
 } else {
@@ -557,7 +557,7 @@ examiner <- cv_data$thesis_examiner
 
 if (!is.null(examiner) && length(examiner) > 0) {
   for (exam in examiner) {
-    cat("**", exam$date, "** — ", exam$candidate, ", ", exam$degree, ", ", exam$institution, "\n\n")
+    cat("**", exam$date, "** — ", exam$candidate, ", ", exam$degree, ", ", exam$institution, "\n\n", sep = "")
   }
 }
 ```
@@ -574,7 +574,7 @@ chair <- cv_data$thesis_defense_chairperson
 
 if (!is.null(chair) && length(chair) > 0) {
   for (c in chair) {
-    cat("**", c$date, "** — ", c$candidate, ", ", c$degree, "\n\n")
+    cat("**", c$date, "** — ", c$candidate, ", ", c$degree, "\n\n", sep = "")
   }
 }
 ```
@@ -591,7 +591,7 @@ prop_examiner <- cv_data$thesis_proposal_examiner
 
 if (!is.null(prop_examiner) && length(prop_examiner) > 0) {
   for (prop in prop_examiner) {
-    cat("**", prop$date, "** — ", prop$candidate, ", ", prop$degree, "\n\n")
+    cat("**", prop$date, "** — ", prop$candidate, ", ", prop$degree, "\n\n", sep = "")
   }
 }
 ```
@@ -608,9 +608,9 @@ comp_examiner <- cv_data$phd_comprehensive_examiner
 
 if (!is.null(comp_examiner) && length(comp_examiner) > 0) {
   for (comp in comp_examiner) {
-    cat("**", comp$date, "** — ", comp$candidate, ", ", comp$degree)
+    cat("**", comp$date, "** — ", comp$candidate, ", ", comp$degree, sep = "")
     if (!is.null(comp$note)) {
-      cat(" (", comp$note, ")")
+      cat(" (", comp$note, ")", sep = "")
     }
     cat("\n\n")
   }
@@ -629,9 +629,9 @@ dsmc <- cv_data$data_safety_monitoring_committees
 
 if (!is.null(dsmc) && length(dsmc) > 0) {
   for (committee in dsmc) {
-    cat("**", committee$years, "** — Member, DSMC\n\n")
-    cat("Study: ", committee$study, "\n\n")
-    cat("PI: ", committee$pi, ", ", committee$institution, "\n\n")
+    cat("**", committee$years, "** — Member, DSMC\n\n", sep = "")
+    cat("Study: ", committee$study, "\n\n", sep = "")
+    cat("PI: ", committee$pi, ", ", committee$institution, "\n\n", sep = "")
   }
 } else {
   cat("*No DSMC memberships listed*\n\n")
@@ -650,9 +650,9 @@ grant_review <- cv_data$grant_review_committees
 
 if (!is.null(grant_review) && length(grant_review) > 0) {
   for (committee in grant_review) {
-    cat("**", committee$date, "** — Peer Reviewer, ", committee$funder, ", ", committee$program)
+    cat("**", committee$date, "** — Peer Reviewer, ", committee$funder, ", ", committee$program, sep = "")
     if (!is.null(committee$effort)) {
-      cat("\n\n", committee$effort)
+      cat("\n\n", committee$effort, sep = "")
     }
     cat("\n\n")
   }
@@ -674,7 +674,7 @@ editorial <- cv_data$editorial_review
 if (!is.null(editorial$journals) && length(editorial$journals) > 0) {
   cat("**Journal Editorial Boards and Peer Review**\n\n")
   for (journal in editorial$journals) {
-    cat("- ", journal, "\n")
+    cat("- ", journal, "\n", sep = "")
   }
   cat("\n")
 }
@@ -692,9 +692,9 @@ invited <- cv_data$invited_talks_seminars
 
 if (!is.null(invited) && length(invited) > 0) {
   for (talk in invited) {
-    cat("**", talk$year, "** — ", talk$title, " | ", talk$event)
+    cat("**", talk$year, "** — ", talk$title, " | ", talk$event, sep = "")
     if (!is.null(talk$location)) {
-      cat(" (", talk$location, ")")
+      cat(" (", talk$location, ")", sep = "")
     }
     cat("\n\n")
   }
@@ -1240,12 +1240,12 @@ preprints <- cv_data$preprints
 if (!is.null(preprints) && length(preprints) > 0) {
   for (preprint in preprints) {
     authors <- bold_author(preprint$authors)
-    cat("**", preprint$title, "**\n\n")
-    cat(authors, ". ")
+    cat("**", preprint$title, "**\n\n", sep = "")
+    cat(authors, ". ", sep = "")
     if (!is.null(preprint$date)) {
-      cat(preprint$date, ". ")
+      cat(preprint$date, ". ", sep = "")
     }
-    cat(preprint$arxiv, "\n\n")
+    cat(preprint$arxiv, "\n\n", sep = "")
   }
 } else {
   cat("*No preprints listed*\n\n")
